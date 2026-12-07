@@ -1,0 +1,9 @@
+body { background: #faf8f5; }
+.navbar-brand { font-family: Georgia, serif; letter-spacing: 1px; color: #d4af37 !important; }
+.hero { background: linear-gradient(135deg, #1c1c1c, #4a3b1d); color: #fff; border-radius: 1rem; padding: 4rem 2rem; }
+.hero h1 { font-family: Georgia, serif; color: #d4af37; }
+.ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-size: 3rem;
+      background: linear-gradient(135deg, #f3e9d2, #e4d3a8); }
+img.card-img-top, img.detail { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.card { transition: transform .15s; }
+.card:hover { transform: translateY(-3px); }
