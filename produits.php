@@ -11,7 +11,7 @@ $produits = $requete->fetchAll();
     <title>Produits</title>
 </head>
 <body>
-    <h1>Nos bijoux</h1>
+    <h1>Nos bijoux test</h1>
     <ul>
         <?php foreach ($produits as $p): ?>
             <li>
