@@ -19,11 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="row justify-content-center"><div class="col-md-4">
-<h2>Connexion</h2>
+<h2 class="mb-3">Connexion</h2>
 <?php if ($err): ?><div class="alert alert-danger"><?= e($err) ?></div><?php endif; ?>
-<form method="post"><?= csrf_field() ?>
- <div class="mb-3"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" required></div>
- <div class="mb-3"><label class="form-label">Mot de passe</label><input class="form-control" type="password" name="mot_de_passe" required></div>
+<form method="post" data-validate novalidate><?= csrf_field() ?>
+ <div class="mb-3"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" data-rule="email" required><div class="invalid-feedback"></div></div>
+ <div class="mb-3"><label class="form-label">Mot de passe</label><input class="form-control" type="password" name="mot_de_passe" required><div class="invalid-feedback"></div></div>
  <button class="btn btn-dark w-100">Se connecter</button>
 </form>
 <p class="mt-3 text-center"><a href="inscription.php">Créer un compte</a></p>

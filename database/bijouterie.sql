@@ -50,7 +50,7 @@ CREATE TABLE produit (
     description  VARCHAR(500),
     prix         DECIMAL(10,2) NOT NULL CHECK (prix > 0),
     stock        INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
-    image        VARCHAR(255),
+    image        VARCHAR(500),
     matiere      VARCHAR(50),
     date_ajout   DATE NOT NULL DEFAULT (CURRENT_DATE),
     id_categorie INT NOT NULL,

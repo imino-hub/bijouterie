@@ -22,8 +22,8 @@ $cats = $pdo->query('SELECT * FROM categorie ORDER BY libelle')->fetchAll();
 $mats = $pdo->query('SELECT DISTINCT matiere FROM produit WHERE matiere IS NOT NULL ORDER BY matiere')->fetchAll(PDO::FETCH_COLUMN);
 require __DIR__ . '/includes/header.php';
 ?>
-<h2 class="mb-3">Catalogue</h2>
-<form class="row g-2 mb-4" method="get">
+<h2 class="section-title" style="margin-top:0">Notre catalogue</h2>
+<form class="row g-2 mb-4 filters mx-0" method="get">
  <div class="col-md-3"><input class="form-control" name="q" value="<?= e($q) ?>" placeholder="Rechercher un bijou"></div>
  <div class="col-md-2"><select class="form-select" name="cat"><option value="0">Toutes catégories</option>
   <?php foreach ($cats as $c): ?><option value="<?= $c['id_categorie'] ?>" <?= $cat == $c['id_categorie'] ? 'selected' : '' ?>><?= e($c['libelle']) ?></option><?php endforeach; ?>
@@ -39,5 +39,10 @@ require __DIR__ . '/includes/header.php';
  <div class="col-md-1"><button class="btn btn-dark w-100">OK</button></div>
 </form>
 <?php if (!$produits): ?><div class="alert alert-info">Aucun bijou ne correspond à votre recherche.</div><?php endif; ?>
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <input id="filtreLive" class="form-control" style="max-width:280px" placeholder="Filtrer instantanément…" aria-label="Filtrer les résultats">
+ <span id="compteur" class="text-muted"></span>
+</div>
+<div id="aucun" class="alert alert-info" hidden>Aucun bijou ne porte ce nom.</div>
 <div class="row g-3"><?php foreach ($produits as $p) echo product_card($p); ?></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

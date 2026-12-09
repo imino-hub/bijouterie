@@ -12,14 +12,15 @@ $st->execute([$id]); $p = $st->fetch();
 if (!$p) { http_response_code(404); $title = 'Introuvable'; require __DIR__ . '/includes/header.php';
     echo '<div class="alert alert-warning">Produit introuvable.</div>'; require __DIR__ . '/includes/footer.php'; exit; }
 $title = $p['nom'];
+memoriser_vu($p['id_produit']);   // cookie de préférences (si accepté)
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="row g-4">
- <div class="col-md-5"><div class="card shadow-sm overflow-hidden"><?= product_img($p['image'], 'detail') ?></div></div>
+ <div class="col-md-5"><div class="card zoom"><?= product_img($p['image'], 'detail') ?></div></div>
  <div class="col-md-7">
   <a href="produits.php?cat=<?= $p['id_categorie'] ?>" class="text-muted"><?= e($p['cat']) ?></a>
   <h2><?= e($p['nom']) ?></h2>
-  <h3 class="text-warning-emphasis"><?= money($p['prix']) ?></h3>
+  <div class="detail-price"><?= money($p['prix']) ?></div>
   <p><?= nl2br(e($p['description'])) ?></p>
   <ul class="list-unstyled">
    <?php if ($p['matiere']): ?><li><strong>Matière :</strong> <?= e($p['matiere']) ?></li><?php endif; ?>
@@ -30,9 +31,9 @@ require __DIR__ . '/includes/header.php';
   </ul>
   <?php if ($p['stock'] > 0): ?>
    <p class="text-success"><?= $p['stock'] <= 3 ? 'Plus que ' . $p['stock'] . ' en stock' : 'En stock' ?></p>
-   <form method="post" action="panier.php" class="d-flex gap-2" style="max-width:300px">
+   <form method="post" action="panier.php" class="d-flex gap-2" style="max-width:380px">
     <?= csrf_field() ?><input type="hidden" name="action" value="ajouter"><input type="hidden" name="id" value="<?= $p['id_produit'] ?>">
-    <input class="form-control" type="number" name="qte" value="1" min="1" max="<?= $p['stock'] ?>">
+    <div class="qty"><button type="button" data-step="-1">−</button><input type="number" name="qte" value="1" min="1" max="<?= $p['stock'] ?>"><button type="button" data-step="1">+</button></div>
     <button class="btn btn-dark text-nowrap">Ajouter au panier</button>
    </form>
   <?php else: ?><span class="badge bg-secondary fs-6">Rupture de stock</span><?php endif; ?>

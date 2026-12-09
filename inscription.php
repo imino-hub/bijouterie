@@ -29,16 +29,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="row justify-content-center"><div class="col-md-6">
-<h2>Créer un compte</h2>
+<h2 class="mb-3">Créer un compte</h2>
 <?php foreach ($err as $m): ?><div class="alert alert-danger py-2"><?= e($m) ?></div><?php endforeach; ?>
-<form method="post" class="row g-3"><?= csrf_field() ?>
- <div class="col-6"><label class="form-label">Nom</label><input class="form-control" name="nom" value="<?= e($v['nom']) ?>" required></div>
- <div class="col-6"><label class="form-label">Prénom</label><input class="form-control" name="prenom" value="<?= e($v['prenom']) ?>" required></div>
- <div class="col-12"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" value="<?= e($v['email']) ?>" required></div>
+<form method="post" class="row g-3" data-validate novalidate><?= csrf_field() ?>
+ <div class="col-6"><label class="form-label">Nom</label><input class="form-control" name="nom" value="<?= e($v['nom']) ?>" required><div class="invalid-feedback"></div></div>
+ <div class="col-6"><label class="form-label">Prénom</label><input class="form-control" name="prenom" value="<?= e($v['prenom']) ?>" required><div class="invalid-feedback"></div></div>
+ <div class="col-12"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" data-rule="email" value="<?= e($v['email']) ?>" required><div class="invalid-feedback"></div></div>
  <div class="col-6"><label class="form-label">Téléphone</label><input class="form-control" name="telephone" value="<?= e($v['telephone']) ?>"></div>
  <div class="col-6"><label class="form-label">Adresse</label><input class="form-control" name="adresse" value="<?= e($v['adresse']) ?>"></div>
- <div class="col-6"><label class="form-label">Mot de passe</label><input class="form-control" type="password" name="mot_de_passe" required></div>
- <div class="col-6"><label class="form-label">Confirmation</label><input class="form-control" type="password" name="confirmation" required></div>
+ <div class="col-6"><label class="form-label">Mot de passe</label><input class="form-control" type="password" id="mdp" name="mot_de_passe" data-rule="password" required>
+  <div class="invalid-feedback"></div><div class="strength"><span></span></div><div class="strength-label"></div></div>
+ <div class="col-6"><label class="form-label">Confirmation</label><input class="form-control" type="password" name="confirmation" data-match="#mdp" required><div class="invalid-feedback"></div></div>
  <div class="col-12"><button class="btn btn-dark w-100">S'inscrire</button></div>
 </form></div></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

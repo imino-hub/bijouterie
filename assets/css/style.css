@@ -1,9 +1,187 @@
-body { background: #faf8f5; }
-.navbar-brand { font-family: Georgia, serif; letter-spacing: 1px; color: #d4af37 !important; }
-.hero { background: linear-gradient(135deg, #1c1c1c, #4a3b1d); color: #fff; border-radius: 1rem; padding: 4rem 2rem; }
-.hero h1 { font-family: Georgia, serif; color: #d4af37; }
-.ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-size: 3rem;
-      background: linear-gradient(135deg, #f3e9d2, #e4d3a8); }
+/* =====================================================================
+   ÉCLAT BIJOUX — feuille de style (thème rose poudré)
+   Bootstrap fournit la grille ; tout le reste est écrit ici.
+   Plan : 1 Variables · 2 Base · 3 Navigation · 4 Boutons · 5 Formulaires
+          6 Tableaux · 7 Cartes produits · 8 Accueil · 9 Détail produit
+          10 Panier · 11 Notifications · 12 Pied de page · 13 Animations
+          14 Responsive
+   ===================================================================== */
+
+/* 1. VARIABLES : changer une couleur ici la change sur tout le site */
+:root {
+  --cream: #FFF5F2;
+  --blush: #F8D9DF;
+  --rose: #E8A0B4;
+  --rose-deep: #B5546F;
+  --plum: #8B3A5A;
+  --ink: #5a2a3c;
+  --muted: #9a6a78;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(139, 58, 90, .12);
+  --shadow-hover: 0 14px 32px rgba(139, 58, 90, .22);
+  --font-title: 'Lora', Georgia, serif;
+  --font-text: 'Poppins', system-ui, sans-serif;
+}
+
+/* 2. BASE */
+body { background: var(--cream); color: var(--ink); font-family: var(--font-text); font-size: .95rem; line-height: 1.65; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); color: var(--plum); font-weight: 500; }
+a { color: var(--rose-deep); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--plum); }
+::selection { background: var(--rose); color: #fff; }
+.text-muted { color: var(--muted) !important; }
+.section-title { text-align: center; margin: 3rem 0 1.5rem; position: relative; }
+.section-title::after { content: ''; display: block; width: 60px; height: 3px; margin: .6rem auto 0; background: var(--rose); border-radius: 2px; }
+
+/* 3. NAVIGATION */
+.site-nav { background: rgba(255, 245, 242, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--blush); transition: box-shadow .3s, padding .3s; }
+.site-nav.scrolled { box-shadow: var(--shadow); }
+.site-nav .navbar-brand { font-family: var(--font-title); font-size: 1.6rem; color: var(--rose-deep); }
+.site-nav .nav-link { color: var(--ink); position: relative; font-weight: 500; }
+.site-nav .nav-link::after { content: ''; position: absolute; left: .5rem; right: .5rem; bottom: 2px; height: 2px; background: var(--rose); transform: scaleX(0); transition: transform .25s; }
+.site-nav .nav-link:hover::after { transform: scaleX(1); }
+.site-nav .nav-link:hover { color: var(--rose-deep); }
+.pill { display: inline-block; min-width: 22px; padding: 0 7px; border-radius: 20px; background: var(--rose-deep); color: #fff; font-size: .75rem; text-align: center; }
+.nav-search { border-radius: 50px; border: 1px solid var(--blush); background: #fff; padding: .35rem 1rem; width: 170px; transition: width .3s, border-color .2s; }
+.nav-search:focus { width: 230px; border-color: var(--rose); outline: none; }
+
+/* 4. BOUTONS (on repasse par les variables internes de Bootstrap) */
+.btn { border-radius: 50px; padding: .5rem 1.4rem; font-weight: 500; transition: transform .15s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(139, 58, 90, .2); }
+.btn:active { transform: translateY(0); }
+.btn-sm { padding: .3rem .9rem; }
+.btn-lg { padding: .75rem 2rem; }
+.btn-dark { --bs-btn-bg: var(--rose-deep); --bs-btn-border-color: var(--rose-deep); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--plum); --bs-btn-hover-border-color: var(--plum); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--plum); --bs-btn-active-border-color: var(--plum); --bs-btn-active-color: #fff; }
+.btn-warning { --bs-btn-bg: var(--rose); --bs-btn-border-color: var(--rose); --bs-btn-color: var(--ink);
+  --bs-btn-hover-bg: var(--rose-deep); --bs-btn-hover-border-color: var(--rose-deep); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--rose-deep); --bs-btn-active-border-color: var(--rose-deep); --bs-btn-active-color: #fff; }
+.btn-outline-dark { --bs-btn-color: var(--plum); --bs-btn-border-color: var(--plum);
+  --bs-btn-hover-bg: var(--plum); --bs-btn-hover-border-color: var(--plum); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--plum); --bs-btn-active-border-color: var(--plum); --bs-btn-active-color: #fff; }
+.btn-outline-secondary { --bs-btn-color: var(--muted); --bs-btn-border-color: var(--blush);
+  --bs-btn-hover-bg: var(--blush); --bs-btn-hover-border-color: var(--blush); --bs-btn-hover-color: var(--plum); }
+
+/* 5. FORMULAIRES */
+.form-label { font-weight: 500; color: var(--plum); font-size: .85rem; }
+.form-control, .form-select { border: 1px solid var(--blush); border-radius: 12px; padding: .55rem .9rem; background-color: #fff; color: var(--ink); }
+.form-control:focus, .form-select:focus { border-color: var(--rose); box-shadow: 0 0 0 .2rem rgba(232, 160, 180, .3); }
+.form-control.is-invalid { border-color: #c0392b; background-image: none; }
+.form-control.is-valid { border-color: #5a9e6f; background-image: none; }
+.is-invalid ~ .invalid-feedback { display: block; }
+.strength { height: 6px; background: var(--blush); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.strength span { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .3s, background .3s; }
+.strength-label { font-size: .75rem; color: var(--muted); }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--blush); border-radius: 50px; background: #fff; overflow: hidden; }
+.qty button { border: 0; background: transparent; width: 36px; height: 38px; color: var(--plum); font-size: 1.2rem; transition: background .2s; }
+.qty button:hover { background: var(--blush); }
+.qty input { width: 48px; border: 0; text-align: center; background: transparent; color: var(--ink); font-weight: 500; -moz-appearance: textfield; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty input:focus { outline: none; }
+
+/* 6. TABLEAUX */
+.table { --bs-table-bg: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); color: var(--ink); }
+.table thead th { background: var(--blush) !important; color: var(--plum); border: 0; font-weight: 500; }
+.table > :not(caption) > * > * { padding: .8rem 1rem; border-color: #f6e6e9; }
+.table tbody tr { transition: background .2s; }
+.table tbody tr:hover > * { background: #fff9f8; }
+.nav-pills .nav-link { color: var(--plum); border-radius: 50px; margin-right: .3rem; }
+.nav-pills .nav-link.active, .nav-pills .nav-link:hover { background: var(--blush); }
+
+/* 7. CARTES PRODUITS */
+.card { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+.pcard { overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.pimg { display: block; overflow: hidden; }
+.pimg img, .pimg .ph { transition: transform .5s; }
+.pcard:hover .pimg img, .pcard:hover .pimg .ph { transform: scale(1.08); }
+.pcard .card-title { font-family: var(--font-title); color: var(--plum); font-size: 1rem; }
+.price { font-weight: 600; color: var(--rose-deep); }
 img.card-img-top, img.detail { aspect-ratio: 1; object-fit: cover; width: 100%; }
-.card { transition: transform .15s; }
-.card:hover { transform: translateY(-3px); }
+.ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-size: 3rem; background: linear-gradient(135deg, var(--blush), #f3c3cf); }
+.badge { border-radius: 50px; font-weight: 500; padding: .4em .8em; }
+.filters { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; }
+
+/* 8. ACCUEIL */
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 420px; text-align: center;
+  border-radius: 28px; padding: 5rem 2rem; background: linear-gradient(135deg, var(--blush) 0%, #f6c6d2 55%, var(--rose) 100%); }
+.hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+.hero::before { width: 260px; height: 260px; top: -90px; left: -70px; }
+.hero::after { width: 200px; height: 200px; bottom: -80px; right: -50px; }
+.hero-contenu { position: relative; z-index: 2; }
+.hero h1 { font-size: 2.8rem; color: var(--plum); }
+.hero .lead { color: var(--ink); max-width: 520px; margin: 1rem auto 1.8rem; }
+/* Variante avec vidéo : la vidéo remplit la carte, un voile rose sombre garde le texte lisible */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-voile { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(90, 42, 60, .45), rgba(139, 58, 90, .6)); }
+.hero.has-video::before, .hero.has-video::after { display: none; }
+.hero.has-video h1, .hero.has-video .lead { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.hero.has-video .btn-dark { --bs-btn-bg: #fff; --bs-btn-color: var(--plum); --bs-btn-border-color: #fff;
+  --bs-btn-hover-bg: var(--rose); --bs-btn-hover-border-color: var(--rose); --bs-btn-hover-color: #fff; }
+.cat-card { display: block; text-align: center; background: #fff; border-radius: var(--radius); padding: 1.6rem 1rem; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; height: 100%; }
+.cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.cat-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto .8rem; font-size: 1.8rem; border-radius: 50%; background: var(--blush); transition: background .25s; }
+.cat-card:hover .cat-icon { background: var(--rose); }
+.cat-card h5 { margin: 0; font-size: 1.05rem; }
+
+/* Engagements : cartes joaillerie, trait fin bordeaux */
+.engagement-card { height: 100%; text-align: center; padding: 2.2rem 1.5rem; background: #FFFBF9; border: 1px solid #E8C5CE; border-radius: 12px; transition: transform .25s, box-shadow .25s; }
+.engagement-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.eng-icon { display: inline-flex; margin-bottom: 1.1rem; color: #7A3B4E; }
+.eng-icon svg { width: 40px; height: 40px; }
+.engagement-card h5 { font-size: 1.05rem; color: #7A3B4E; margin-bottom: .6rem; }
+.engagement-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+/* 9. DÉTAIL PRODUIT */
+.zoom { overflow: hidden; cursor: zoom-in; }
+.zoom img, .zoom .ph { transition: transform .25s; }
+.zoom.on img, .zoom.on .ph { transform: scale(2); }
+.detail-price { font-size: 1.8rem; font-family: var(--font-title); color: var(--rose-deep); }
+
+/* 10. PANIER */
+.cart-total { font-size: 1.2rem; font-family: var(--font-title); color: var(--plum); }
+
+/* 11. NOTIFICATIONS (toasts) ET BOUTON RETOUR EN HAUT */
+#toasts { position: fixed; top: 80px; right: 16px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 340px; }
+.toast-msg { background: #fff; border-left: 5px solid var(--rose); border-radius: 12px; box-shadow: var(--shadow-hover); padding: .8rem 1.1rem; animation: glisse .35s ease; transition: opacity .4s, transform .4s; }
+.toast-msg.success { border-color: #5a9e6f; }
+.toast-msg.danger { border-color: #c0392b; }
+.toast-msg.warning { border-color: #e0a030; }
+.toast-msg.out { opacity: 0; transform: translateX(30px); }
+#haut { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--rose-deep); color: #fff; font-size: 1.2rem;
+  box-shadow: var(--shadow-hover); opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s; }
+#haut.show { opacity: 1; pointer-events: auto; transform: none; }
+
+/* 12. PIED DE PAGE */
+.site-footer { background: var(--plum); color: #f6dbe3; padding: 3rem 0 1rem; margin-top: 4rem; }
+.site-footer h6 { color: #fff; font-family: var(--font-title); }
+.site-footer a { color: #f6dbe3; }
+.site-footer a:hover { color: #fff; }
+.site-footer .copy { border-top: 1px solid rgba(255, 255, 255, .15); margin-top: 2rem; padding-top: 1rem; font-size: .8rem; text-align: center; }
+
+/* 13. ANIMATIONS */
+@keyframes glisse { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .js .reveal { opacity: 1; transform: none; } }
+
+/* 14. RESPONSIVE */
+@media (max-width: 991px) { .nav-search, .nav-search:focus { width: 100%; margin: .5rem 0; } }
+@media (max-width: 768px) {
+  .hero { padding: 3rem 1.2rem; border-radius: 20px; }
+  .hero h1 { font-size: 1.9rem; }
+  #toasts { left: 16px; right: 16px; max-width: none; }
+  .table { font-size: .85rem; }
+}
+
+/* 15. COOKIES */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 3000; max-width: 760px; margin: 0 auto; background: #fff; border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(139, 58, 90, .3); padding: 1.2rem 1.4rem; border: 1px solid var(--blush); animation: monte .45s ease; }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { margin: .3rem 0 .8rem; font-size: .85rem; color: var(--muted); }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.cookie-panel { border-top: 1px solid var(--blush); margin-top: .9rem; padding-top: .9rem; font-size: .85rem; }
+.cookie-panel label { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .6rem; }
+.cookie-panel small { display: block; color: var(--muted); }
+@keyframes monte { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }

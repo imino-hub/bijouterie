@@ -34,13 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($type !== '' && !isset($types[$type])) $err[] = 'Type invalide.';
     if ($type !== '' && $specif === '') $err[] = 'Renseignez la caractéristique du type choisi.';
     if (in_array($type, ['bague', 'collier', 'bracelet'], true) && $specif !== '' && !is_numeric(str_replace(',', '.', $specif))) $err[] = 'La caractéristique doit être un nombre.';
-    $image = $p['image'];
-    if (!empty($_FILES['image']['name']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-        $info = @getimagesize($_FILES['image']['tmp_name']);
-        $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$info['mime'] ?? ''] ?? null;
-        if (!$ext || $_FILES['image']['size'] > 2 * 1024 * 1024) $err[] = 'Image : JPG, PNG ou WebP, 2 Mo maximum.';
-        else { $image = bin2hex(random_bytes(8)) . '.' . $ext; move_uploaded_file($_FILES['image']['tmp_name'], __DIR__ . '/../uploads/' . $image); }
-    }
+    $image = trim($_POST['image_url'] ?? '');                 // image par URL (pas de téléversement)
+    if ($image !== '' && (!preg_match('#^https?://#i', $image) || !filter_var($image, FILTER_VALIDATE_URL) || mb_strlen($image) > 500))
+        $err[] = "L'URL de l'image doit commencer par http:// ou https:// (500 caractères max).";
+    $image = $image !== '' ? $image : null;
+    $p['image'] = $image;
     if (!$err) {
         try {
             $pdo->beginTransaction();
@@ -60,7 +58,7 @@ require __DIR__ . '/../includes/admin_nav.php';
 ?>
 <h3><?= e($title) ?></h3>
 <?php foreach ($err as $m): ?><div class="alert alert-danger py-2"><?= e($m) ?></div><?php endforeach; ?>
-<form method="post" enctype="multipart/form-data" class="row g-3 col-lg-8"><?= csrf_field() ?>
+<form method="post" class="row g-3 col-lg-8"><?= csrf_field() ?>
  <div class="col-md-8"><label class="form-label">Nom</label><input class="form-control" name="nom" value="<?= e($p['nom']) ?>" required></div>
  <div class="col-md-4"><label class="form-label">Catégorie</label><select class="form-select" name="id_categorie" required><option value="">Choisir…</option>
   <?php foreach ($cats as $c): ?><option value="<?= $c['id_categorie'] ?>" <?= $p['id_categorie'] == $c['id_categorie'] ? 'selected' : '' ?>><?= e($c['libelle']) ?></option><?php endforeach; ?></select></div>
@@ -72,8 +70,10 @@ require __DIR__ . '/../includes/admin_nav.php';
   <option value="">Aucun type particulier</option>
   <?php foreach ($types as $k => $t): ?><option value="<?= $k ?>" data-l="<?= e($t[2]) ?>" <?= $type === $k ? 'selected' : '' ?>><?= ucfirst($k === 'boucle' ? "Boucle d'oreille" : $k) ?></option><?php endforeach; ?></select></div>
  <div class="col-md-7" id="blocSpecif"><label class="form-label" id="lblSpecif">Caractéristique</label><input class="form-control" name="specif" value="<?= e($specif) ?>"></div>
- <div class="col-12"><label class="form-label">Image (JPG, PNG, WebP, 2 Mo max)</label><input class="form-control" type="file" name="image" accept="image/*">
-  <?php if ($p['image']): ?><small class="text-muted">Image actuelle : <?= e($p['image']) ?></small><?php endif; ?></div>
+ <div class="col-12"><label class="form-label">URL de l'image</label>
+  <input class="form-control" type="url" name="image_url" id="imageUrl" value="<?= e($p['image']) ?>" placeholder="https://exemple.com/photo.jpg">
+  <div class="form-text">Collez le lien direct d'une photo (.jpg, .png, .webp) : rien à télécharger.</div>
+  <img id="imagePreview" class="rounded mt-2" style="max-height:130px;display:none" alt="Aperçu"></div>
  <div class="col-12"><button class="btn btn-dark">Enregistrer</button> <a class="btn btn-outline-secondary" href="produits.php">Annuler</a></div>
 </form>
 <script>
